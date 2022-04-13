@@ -15,10 +15,15 @@ Aloitimme projektin yhteisellä suunnittelulla. Ensimmäisen UI-prototyypin valm
 
 ## Pohjan luominen
 
+### Näkymät ja linkkaaminen
+
+### Base
+
 
 # Lainaussivu 
 
 ## Scroll-ominaisuus
+<img src="https://i.imgur.com/3yGoMwH.gif" width="1000">
 
 ### HTML & CSS
 
