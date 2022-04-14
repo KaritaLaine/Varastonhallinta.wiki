@@ -24,7 +24,7 @@ Esim. jotta header ja footer näkyisi lainaussivulla siten, ettei koodia tarvits
     <p> header </p> 
 </header>
 
-{% block content %} {% endblock %}
+{% block content %} {% endblock content %}
 
 <footer> 
     <p> footer </p> 
@@ -37,9 +37,9 @@ Sitten siirrytään lainaus.html-tiedostoon. Käyttämällä `extends-komentoa` 
 {% extends "base.html" %}
 {% block content %}
 <body>
-    <h1>Etusivu</h1>
+    <h1> Lainaussivu </h1>
 </body>
-{% endblock %}
+{% endblock content %}
 ```
 
 
@@ -93,3 +93,50 @@ Sitten siirrytään css-tiedostoon, jossa määritellään diville korkeus ja an
 #### Html
 
 #### JavaScript
+
+
+## Hyvä tietää..
+
+### CSS
+#### Yhdistäminen CSS-tiedostoon
+`Load static` lataa staattiset tiedostot, mitkä voivat olla esim. kuvia, JavaScript- tai CSS-tiedostoja. Sen avulla voidaan linkata esim. css-tiedosto html-tiedostoon.
+
+```html  
+<head>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'base.css'%}"> 
+</head>   
+```
+
+#### Flexboksit
+
+Flexboksit tekevät elementtien asettelusta sivulla helppoa. Kuva on poimittu [css-tricks](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)-sivulta, josta on hyvä lukea myös ohjeita niiden toiminnasta.
+
+![flexboksit](https://i.imgur.com/ofVNFvJ.png)
+
+Esimerkki simppelistä header-flexboksista:
+
+```css 
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+```
+
+Flexbox luodaan ensin `display`-elementillä, jolla diville annetaan flex-ominaisuudet. `Flex-wrap: wrap` sallii elementtien siirtymisen toiselle riville, elleivät ne mahdu samaan riviin. `Justify-content: space-between` tasaa flexin sisällä olevat elementit niin, että niiden väliin jää mahdollisimman paljon tilaa. `Align-items: center` keskittää flexin sisällä olevat elementit.
+
+Alla vielä kuvaesimerkki erilaisista `justify-content` tasauksista.
+
+![align-items](https://i.imgur.com/bSdWaM7.png)
+
+
+
+## Wrapper
+Wrapper on vähän niinkuin pussi, jonka sisälle kaikki elementit tulevat. Wrappereillä voi helposti esim. keskittää tai tasata elementtejä. Alla olevassa esimerkissä oleva wrapper lisätään base.html-tiedostoon block contentin ympärille, jotta voidaan helposti optimoida sivun kokoa ja muita yleisiä asetuksia css:n puolella. 
+
+```html 
+<div class="wrapper">
+    {%block content%} {%endblock content%}
+</div>
+```
