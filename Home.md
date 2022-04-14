@@ -124,7 +124,7 @@ header {
 }
 ```
 
-Flexbox luodaan ensin `display`-elementillä, jolla diville annetaan flex-ominaisuudet. `Flex-wrap: wrap` sallii elementtien siirtymisen toiselle riville, elleivät ne mahdu samaan riviin. `Justify-content: space-between` tasaa flexin sisällä olevat elementit niin, että niiden väliin jää mahdollisimman paljon tilaa. `Align-items: center` keskittää flexin sisällä olevat elementit.
+Flexbox luodaan ensin `display`-elementillä, jolla headerille annetaan flex-ominaisuudet. `Flex-wrap: wrap` sallii elementtien siirtymisen toiselle riville, elleivät ne mahdu samaan riviin. `Justify-content: space-between` tasaa flexin sisällä olevat elementit niin, että niiden väliin jää mahdollisimman paljon tilaa. `Align-items: center` keskittää flexin sisällä olevat elementit.
 
 Alla vielä kuvaesimerkki erilaisista `justify-content` tasauksista.
 
