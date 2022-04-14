@@ -1,6 +1,6 @@
 # Projektin aloitus
 
-Aloitimme projektin yhteisellä suunnittelulla. Ensimmäisen UI-prototyypin valmistuttua päätimme luoda tarvittavat branchit projektiin ja aloittaa yhdessä venvin ja djangon asennuksella. Sen jälkeen jakauduimme tekemään projektia itsenäisesti omiin brancheihin.
+Aloitimme projektin yhteisellä suunnittelulla. Alla olevien suunnitelmien valmistuttua loimme vielä SQL Power Architectilla tietokantasuunnitelman. Sen jälkeen loimme Githubin puolelle tarvittavat branchit, ja asensimme yhdessä venvin ja djangon. Loimme myös tarvittavat modelit models.py-tiedostoon ja yhdistimme ne admin-näkymään. Sen jälkeen jakauduimme tekemään projektia itsenäisesti omiin brancheihin.
 
 | Projektisuunnittelu | Linkki |
 |--- | ---|
@@ -45,16 +45,51 @@ Sitten siirrytään lainaus.html-tiedostoon. Käyttämällä `extends-komentoa` 
 
 ## Lainaussivu 
 
+### Tietokantojen luominen ja tulostus
+
+#### MODELIT
+
+#### NÄKYMÄT
+
+#### HTML
+
 ### Scroll-ominaisuus
 ![Scroll-ominaisuus](https://i.imgur.com/ftU0CA0.gif)
 
 #### HTML JA CSS
+Scroll-ominaisuus hoituu helposti pelkän css:n ja html:n avulla. Ekaksi luodaan html-tiedostoon divi objektin ympärille, johon halutaan scroll. Tässä tapauksessa se on taulukko.
+
+```html
+<div class="lainaus-scroll">
+    <table>
+        <thead>
+             <tr>
+                <th>objekti..</th>
+             </tr>
+         </thead>
+         <tbody>
+             <tr>
+                <th>objekti..</th>
+             </tr>
+         </tbody>
+    </table>
+</div>
+```
+
+Sitten siirrytään css-tiedostoon, jossa määritellään diville korkeus ja annetaan overflow-y:lle arvo scroll, mikä tarkoittaa, että elementille luodaan scroll jos divin sisällä olevat elementit vuotavat yli ylä- tai alareunasta.
+
+```css
+.lainaus-scroll {
+    overflow-y: scroll;
+    height: 560px;
+}
+```
 
 ### Hakuominaisuus
 ![Hakuominaisuus](https://i.imgur.com/6Gf1bfu.gif)
 
-#### Näkymät ja linkkaaminen
+#### NÄKYMÄT JA LINKKAAMINEN
 
 #### HTML
 
-#### JavaScript
+#### JAVASCRIPT
