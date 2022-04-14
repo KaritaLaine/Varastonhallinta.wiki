@@ -110,7 +110,7 @@ Sitten siirrytään css-tiedostoon, jossa määritellään diville korkeus ja an
 
 #### Flexboksit
 
-Flexboksit tekevät elementtien asettelusta sivulla helppoa. Kuva on poimittu [css-tricks](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)-sivulta, josta on hyvä lukea myös ohjeita niiden toiminnasta.
+Flexboksit tekevät elementtien asettelusta sivulla helppoa. Kuva on poimittu [css-tricks](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)-sivulta, jossa on myös hyviä ohjeita niiden käytöstä.
 
 ![flexboksit](https://i.imgur.com/ofVNFvJ.png)
 
