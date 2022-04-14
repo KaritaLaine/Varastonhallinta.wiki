@@ -56,7 +56,7 @@ Sitten siirrytään lainaus.html-tiedostoon. Käyttämällä `extends-komentoa` 
 ### Scroll-ominaisuus
 ![Scroll-ominaisuus](https://i.imgur.com/ftU0CA0.gif)
 
-#### HTML JA CSS
+#### HTML ja CSS
 Scroll-ominaisuus hoituu helposti pelkän css:n ja html:n avulla. Ekaksi luodaan html-tiedostoon divi objektin ympärille, johon halutaan scroll. Tässä tapauksessa se on taulukko.
 
 ```html
