@@ -46,13 +46,13 @@ Sitten siirrytään lainaus.html-tiedostoon. Käyttämällä `extends-komentoa` 
 # Lainaussivu 
 
 ## Scroll-ominaisuus
-<img src="https://i.imgur.com/ftU0CA0.gif" width="1000">
+<img src="https://i.imgur.com/ftU0CA0.gif" width="900">
 
 ### HTML & CSS
 
 ## Hakuominaisuus
 
-<img src="https://i.imgur.com/6Gf1bfu.gif" width="1000">
+<img src="https://i.imgur.com/6Gf1bfu.gif" width="900">
 
 ### Näkymät ja linkkaaminen
 
