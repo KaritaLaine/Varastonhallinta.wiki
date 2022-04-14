@@ -50,7 +50,7 @@ Sitten siirrytään lainaus.html-tiedostoon. Käyttämällä `extends-komentoa` 
 
 #### HTML JA CSS
 
-## Hakuominaisuus
+### Hakuominaisuus
 ![Hakuominaisuus](https://i.imgur.com/6Gf1bfu.gif)
 
 #### Näkymät ja linkkaaminen
