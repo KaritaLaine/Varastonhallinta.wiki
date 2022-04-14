@@ -60,7 +60,7 @@ Sitten siirrytään lainaus.html-tiedostoon. Käyttämällä `extends-komentoa` 
 Scroll-ominaisuus hoituu helposti pelkän css:n ja html:n avulla. Ekaksi luodaan html-tiedostoon divi objektin ympärille, johon halutaan scroll. Tässä tapauksessa se on taulukko.
 
 ```html
-<div class="lainaus-scroll">
+<div class="scroll-wrapper">
     <table>
         <thead>
              <tr>
@@ -79,7 +79,7 @@ Scroll-ominaisuus hoituu helposti pelkän css:n ja html:n avulla. Ekaksi luodaan
 Sitten siirrytään css-tiedostoon, jossa määritellään diville korkeus ja annetaan overflow-y:lle arvo scroll, mikä tarkoittaa, että elementille luodaan scroll jos divin sisällä olevat elementit vuotavat yli ylä- tai alareunasta.
 
 ```css
-.lainaus-scroll {
+.scroll-wrapper {
     overflow-y: scroll;
     height: 560px;
 }
