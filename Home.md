@@ -57,7 +57,7 @@ Sitten siirrytään lainaus.html-tiedostoon. Käyttämällä `extends-komentoa` 
 ![Scroll-ominaisuus](https://i.imgur.com/ftU0CA0.gif)
 
 #### HTML ja CSS
-Scroll-ominaisuus hoituu helposti pelkän css:n ja html:n avulla. Ekaksi luodaan html-tiedostoon divi objektin ympärille, johon halutaan scroll. Tässä tapauksessa se halutaan taulukkoon.
+Scroll-ominaisuus hoituu helposti pelkän CSS:n ja HTML:n avulla. Ekaksi luodaan html-tiedostoon divi objektin ympärille, johon halutaan scroll. Tässä tapauksessa se halutaan taulukkoon.
 
 ```html
 <div class="scroll-wrapper">
@@ -76,7 +76,7 @@ Scroll-ominaisuus hoituu helposti pelkän css:n ja html:n avulla. Ekaksi luodaan
 </div>
 ```
 
-Sitten siirrytään css-tiedostoon, jossa määritellään diville korkeus ja annetaan overflow-y:lle arvo scroll, mikä tarkoittaa, että elementille luodaan scroll jos divin sisällä olevat elementit vuotavat yli ylä- tai alareunasta.
+Sitten siirrytään CSS-tiedostoon, jossa määritellään diville korkeus ja annetaan overflow-y:lle arvo scroll, mikä tarkoittaa, että elementille luodaan scroll jos divin sisällä olevat elementit vuotavat yli ylä- tai alareunasta.
 
 ```css
 .scroll-wrapper {
@@ -90,7 +90,7 @@ Sitten siirrytään css-tiedostoon, jossa määritellään diville korkeus ja an
 
 #### Näkymät
 
-#### Html
+#### HTML
 
 #### JavaScript
 
@@ -99,7 +99,7 @@ Sitten siirrytään css-tiedostoon, jossa määritellään diville korkeus ja an
 
 ### CSS
 #### Yhdistäminen CSS-tiedostoon
-`Load static` lataa staattiset tiedostot, mitkä voivat olla esim. kuvia, JavaScript- tai CSS-tiedostoja. Sen avulla voidaan linkata esim. css-tiedosto html-tiedostoon.
+`Load static` lataa staattiset tiedostot, mitkä voivat olla esim. kuvia, JavaScript- tai CSS-tiedostoja. Sen avulla voidaan linkata esim. CSS-tiedosto html-tiedostoon.
 
 ```html  
 <head>
@@ -132,7 +132,7 @@ Alla vielä kuvaesimerkki erilaisista `justify-content` tasauksista.
 
 
 #### Wrapper
-Wrapper on vähän niinkuin pussi, jonka sisälle kaikki elementit tulevat. Wrappereillä voi helposti esim. keskittää tai tasata sen sisällä olevia elementtejä. Alla olevassa esimerkissä oleva wrapper lisätään base.html-tiedostoon block contentin ympärille, jotta voidaan helposti optimoida sivun kokoa ja muita yleisiä asetuksia css:n puolella. 
+Wrapper on vähän niinkuin pussi, jonka sisälle kaikki elementit tulevat. Wrappereillä voi helposti esim. keskittää tai tasata sen sisällä olevia elementtejä. Alla olevassa esimerkissä oleva wrapper lisätään base.html-tiedostoon block contentin ympärille, jotta voidaan helposti optimoida sivun kokoa ja muita yleisiä asetuksia CSS:n puolella. 
 
 ```html 
 <div class="wrapper">
