@@ -47,9 +47,9 @@ Sitten siirrytään lainaus.html-tiedostoon. Käyttämällä `extends-komentoa` 
 
 ### Tietokantojen luominen ja tulostus
 
-#### MODELIT
+#### Modelit
 
-#### NÄKYMÄT
+#### Näkymät
 
 #### HTML
 
@@ -88,8 +88,8 @@ Sitten siirrytään css-tiedostoon, jossa määritellään diville korkeus ja an
 ### Hakuominaisuus
 ![Hakuominaisuus](https://i.imgur.com/6Gf1bfu.gif)
 
-#### NÄKYMÄT JA LINKKAAMINEN
+#### Näkymät
 
-#### HTML
+#### Html
 
-#### JAVASCRIPT
+#### JavaScript
