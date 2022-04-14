@@ -131,8 +131,7 @@ Alla vielä kuvaesimerkki erilaisista `justify-content` tasauksista.
 ![align-items](https://i.imgur.com/bSdWaM7.png)
 
 
-
-## Wrapper
+#### Wrapper
 Wrapper on vähän niinkuin pussi, jonka sisälle kaikki elementit tulevat. Wrappereillä voi helposti esim. keskittää tai tasata elementtejä. Alla olevassa esimerkissä oleva wrapper lisätään base.html-tiedostoon block contentin ympärille, jotta voidaan helposti optimoida sivun kokoa ja muita yleisiä asetuksia css:n puolella. 
 
 ```html 
