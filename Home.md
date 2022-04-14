@@ -43,18 +43,18 @@ Sitten siirrytään lainaus.html-tiedostoon. Käyttämällä `extends-komentoa` 
 ```
 
 
-# Lainaussivu 
+## Lainaussivu 
 
-## Scroll-ominaisuus
+### Scroll-ominaisuus
 ![Scroll-ominaisuus](https://i.imgur.com/ftU0CA0.gif)
 
-### HTML & CSS
+#### HTML JA CSS
 
 ## Hakuominaisuus
 ![Hakuominaisuus](https://i.imgur.com/6Gf1bfu.gif)
 
-### Näkymät ja linkkaaminen
+#### Näkymät ja linkkaaminen
 
-### HTML
+#### HTML
 
-### JavaScript
+#### JavaScript
