@@ -5,6 +5,8 @@
 ## Views ja urls
 Aloitetaan lisäämällä tarvittavat json-importit ja luomalla uusi näkymä, `tuotehaku`.
 
+`Haku_str`-muuttujaan tallennetaan python dictionaryksi muutettu hakuteksti. `Tuotteet`-muuttujaan tallennetaan hakuteksti, joka sisältää Tuote-taulussa olevaa sisältöä. Sitten tiedot tallenetaan data-muuttujaan, joka `palautetaan JSON-muodossa`.
+
 ```python
 # views.py
 
@@ -19,8 +21,6 @@ def tuotehaku(request):
     data = tuotteet.values()
     return JsonResponse(list(data), safe=False)
 ```
-
-`Haku_str`-muuttujaan tallennetaan python dictionaryksi muutettu hakuteksti. `Tuotteet`-muuttujaan tallennetaan hakuteksti, joka sisältää Tuote-taulussa olevaa sisältöä. Sitten tiedot tallenetaan data-muuttujaan, joka `palautetaan JSON-muodossa`.
 
 Linkataan näkymä urls.py-tiedostoon. `Csrf_exempt` vastaanottaa tietoja lainaussivulta POST-pyynnön kautta.
 
