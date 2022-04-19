@@ -72,25 +72,41 @@ Sitten siirrytään lainaus.html-tiedostoon. Käyttämällä `extends-komentoa` 
 
 ## Lainaussivu 
 
-### Tietokantojen luominen ja tulostus
+### Taulukon luominen
+![Taulukon luominen](https://i.imgur.com/rau3fQU.png)
 
-#### Modelit 
-Loimme yhdessä taulun ja kentät tietokantaan alla näkyvän esimerkin mukaisesti. Sen jälkeen teimme tarvittavat migraatiot ja yhdistimme ne admin-näkymään, jotta voisimme lisätä niihin tietoa.
+#### Views ja HTML
+Lisäsin lainaus-näkymään tuotteet nimisen muuttujan, johon tallennetaan objects.all()-komennon avulla kaikki Tuote-taulun sisällä olevat tiedot. Tuotteet lisätään context-dictionaryyn, eli sanakirjaan ja se palautetaan.
 
 ```python
-class Tuote(models.Model):
-    nimike = models.CharField(max_length=50)
-    kappalemaara = models.IntegerField(validators=[MinValueValidator(1)], default=1)
+# views.py
 
-    def __str__(self):
-        return self.nimike
+def lainaus(request):
+    tuotteet = Tuote.objects.all()
+    context = {'tuotteet':tuotteet,}
+    return render(request, 'lainaus.html', context)
 ```
 
-#### Näkymät
-Tein modelille näkymän
+Sitten loin taulun. Tässä esimerkissä taulukon headeriin on lisätty yksi otsikko, Nimike. Taulukon bodyyn tulostetaan jokainen Tuote-taulun sisällä oleva nimike.
 
+```html
+<!-- lainaus.html -->
 
-#### HTML
+<table>
+    <thead>
+        <tr>
+           <th>Nimike</th>
+        </tr>
+    </thead>
+    <tbody>
+        {%for tuote in tuotteet%}
+           <tr>
+              <th>{{tuote.nimike}}</th>
+           </tr>
+        {%endfor%}
+    </tbody>
+</table>
+```
 
 ### Scroll-ominaisuus
 ![Scroll-ominaisuus](https://i.imgur.com/ftU0CA0.gif)
@@ -127,11 +143,84 @@ Sitten siirrytään CSS-tiedostoon, jossa määritellään diville korkeus ja an
 ### Hakuominaisuus
 ![Hakuominaisuus](https://i.imgur.com/6Gf1bfu.gif)
 
-#### Näkymät
+#### Views ja urls
+Ekaksi lisätään uusi tuotehaku-näkymä. 
+
+```python
+# views.py
+
+from .models import Tuote
+
+def tuotehaku(request):
+    if request.method=='POST':
+        haku_str = json.loads(request.body).get('hakuteksti')
+        tuotteet = Tuote.objects.filter(nimike__icontains=haku_str)
+    data = tuotteet.values()
+    return JsonResponse(list(data), safe=False)
+```
+
+`Haku_str`-muuttujaan tallennetaan python dictionaryksi muutettu hakuteksti. `Tuotteet`-muuttujaan tallennetaan hakuteksti, joka sisältää Tuote-taulussa olevaa sisältöä. Sitten tiedot tallenetaan data-muuttujaan, joka `palautetaan JSON-muodossa`.
+
+Linkataan näkymä urls.py-tiedostoon. `Csrf_exempt` vastaanottaa tietoja lainaus-sivulta POST-pyynnön kautta.
+
+```python
+# urls.py
+from django.views.decorators.csrf import csrf_exempt
+
+urlpatterns = [
+    path('tuotehaku/', csrf_exempt(views.tuotehaku), name="tuotehaku"),
+]
+```
 
 #### HTML
 
+Lisätään lainaus.html-tiedostoon tekstikenttä, jonka `id`:ksi asetetaan "hakukentta".
+
+```html
+<body>
+    <input type="text" id="hakukentta" placeholder="Hae"/>
+</body>
+```
+
+![tekstikenttä](https://i.imgur.com/0BCnJmH.png)
+
+Luodaan toinen samallainen [lainaus-taulu](https://github.com/KaritaLaine/Varastonhallinta/wiki#taulukon-luominen). Asetetaan molempien ympärille erinimiset divit.
+
+![Toinen taulu](https://i.imgur.com/x0874Dl.png)
+
+Alla esimerkki toisesta taulusta, eli `tulos-taulusta`, joka tulee näkyville kun löytyy hakua vastaavia tuloksia. Lisätään taulukon bodyyn vielä `table-body`-class, joka täytetään JavaScript-tiedostossa.
+
+```html
+<div class="tulos-taulu">
+    <table>
+        <thead>
+             <tr>
+                <th>Nimike</th>
+             </tr>
+         </thead>
+         <tbody>
+             <tr class="table-body">
+                <!-- Tänne tulostuu hakukentta.js-tiedostosta 
+                            Tuote-taulun objekteja -->
+             </tr>
+         </tbody>
+    </table>
+</div>
+```
+
+Ladataan staattiset tiedostot ja linkataan `hakukentta.js`-tiedosto scripts-blockin sisälle.
+
+```html
+{% load static %}
+{%block scripts%}
+    <script src="{% static 'hakukentta.js' %}"></script>
+{%endblock scripts%}
+```
+
 #### JavaScript
+
+
+
 
 
 ## Hyvä tietää..
