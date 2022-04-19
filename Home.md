@@ -220,10 +220,71 @@ Ladataan staattiset tiedostot ja linkataan `hakukentta.js`-tiedosto scripts-bloc
 ```
 
 #### JavaScript
+Jotta lainaussivu toimisi oikein, aloitetaan piiloittamalla tulostaulukko. Tulostaulukko-muuttujaan tallennetaan `document.querySelector`:n avulla lainaus.html-tiedostossa sijaitsevan tulostaulukon sisältö. Sen jälkeen se poistetaan näkyviltä `.style.display = "none"` avulla.
+
+```JavaScript
+const tulosTaulukko = document.querySelector('.taulukko-tulos');
+taulukkoTulos.style.display = "none";
+```
+
+Sitten luodaan tapahtumakuuntelija, jota kutsutaan joka kerta, kun hakukenttään kirjoitetaan jotain. Sen seurauksena suoritetaan event-funktio (e).
+
+```JavaScript
+hakukentta.addEventListener('keyup', (e) => {
+    const hakuarvo = e.target.value;
+```
 
 
+Trimmataan kenttään annetusta hakuarvosta tyhjät osat eli välilyönnit `.trim()`-komennon avulla ja tarkistetaan onko sen pituus isompi kuin 0.
+Jos on, tehdään api-pyyntö fetch()-menetelmän avulla, joka pyytää tiedot palvelimelle ja lataa ne verkkosivulle. `Json.stringify()`-menetelmä muuntaa JavaScript-arvot JSON-merkkijonoksi
 
+```JavaScript
+    if(hakuarvo.trim().length > 0) {
+        fetch("/tuotehaku/", {
+            body: JSON.stringify({ hakuteksti: hakuarvo }),
+            method: 'POST',
+        })
+```
 
+Yhdistetään jsoniin ja palautetaan data (hakuteksti, hakuarvo). Jos hakua vastaavaa dataa on, palautetaan tulostalukko block-elementin avulla ja alkuperäinen lainaustaulukko piilotetaan.
+
+```JavaScript
+            .then((res) => res.json())
+            .then((data) => {
+                taulukkoTulos.style.display = "block";
+                lainausTaulukko.style.display = "none";
+```
+
+Jos hakua vastaavaa dataa ei ole, palautetaan sivulle eiTulosta block. Muutoin piilotetaan eiTulosta block ja lisätään jokaisen hakua vastaavan tuotteen tiedot tbody-classiin.
+
+```JavaScript
+                if (data.length === 0) {
+                    eiTulosta.style.display = "block";
+                    taulukkoTulos.style.display = "none";
+                } else {
+                    eiTulosta.style.display = "none";
+                    data.forEach((tuote) => {
+                        tbody.innerHTML += `
+                        <tr>
+                            <td>${tuote.tuotekuva}</td>
+                            <td>${tuote.nimike}</td>
+                            <td>${tuote.kappalemaara}</td>
+                            <td> - </td>
+                        </tr>`;
+                    });
+                }
+```
+
+Kun hakuarvo on pienempi kuin 0, palataan normaaliin näkymään (piiloitetaan tulostaulukko).
+
+```JavaScript
+} else {
+        taulukkoTulos.style.display = "none";
+        lainausTaulukko.style.display = "block";
+        eiTulosta.style.display = "none";
+    }
+});
+```
 
 ## Hyvä tietää..
 
