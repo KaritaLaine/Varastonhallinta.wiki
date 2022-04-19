@@ -1,15 +1,41 @@
 # Projektin aloitus
 
-Aloitimme projektin yhteisellä suunnittelulla. Alla olevien suunnitelmien valmistuttua loimme vielä SQL Power Architectilla tietokantasuunnitelman. Sen jälkeen loimme Githubin puolelle tarvittavat branchit, ja asensimme yhdessä venvin ja djangon. Loimme myös tarvittavat modelit models.py-tiedostoon ja yhdistimme ne admin-näkymään. Sen jälkeen jakauduimme tekemään projektia itsenäisesti omiin brancheihin.
+Aloitimme projektin yhteisellä suunnittelulla. Alla olevien suunnitelmien valmistuttua loimme vielä SQL Power Architectilla tietokantasuunnitelman. Sen jälkeen loimme Githubin puolelle tarvittavat branchit, ja asensimme yhdessä venvin ja djangon. Loimme myös tarvittavat modelit ja yhdistimme ne admin-näkymään. Sen jälkeen jakauduimme tekemään projektia itsenäisesti omiin brancheihin.
 
 | Projektisuunnittelu | Linkki |
 |--- | ---|
 | UI-prototyyppi | [Marvel](https://marvelapp.com/prototype/i0e0574/screen/85674304) |
 | Projektisuunnitelma | [Word-tiedosto](https://raseko-my.sharepoint.com/:w:/g/personal/44746_edu_raseko_fi/EfniOkP793xHrvPWQVd20icBH_e79VKSTnZPf0sgWO6kYA?e=xbX0YK)|
-| Projektin sidosryhmät, SWOT, PESTE, riskianalyysi | [Powerpoint-esitys](https://raseko-my.sharepoint.com/:p:/g/personal/44746_edu_raseko_fi/EXGHTnLveVtMpy2W6k8FKvEBPTrCTce6YB9c0lqJ81zDYQ?e=iZNi4g) |
-| Käyttäjäprofiileja ja käyttäjäpolkuja | [Powerpoint-esitys](https://raseko-my.sharepoint.com/:p:/g/personal/44746_edu_raseko_fi/Efv-S8HTD-9Ao3u_b1HhutwBSemyUMQq52tVr7-WWRW4bg?rtime=mLGuukAd2kg) |
+| Projektin sidosryhmät, SWOT, PESTE, riskianalyysi | [PowerPoint-esitys](https://raseko-my.sharepoint.com/:p:/g/personal/44746_edu_raseko_fi/EXGHTnLveVtMpy2W6k8FKvEBPTrCTce6YB9c0lqJ81zDYQ?e=iZNi4g) |
+| Käyttäjäprofiileja ja käyttäjäpolkuja | [PowerPoint-esitys](https://raseko-my.sharepoint.com/:p:/g/personal/44746_edu_raseko_fi/Efv-S8HTD-9Ao3u_b1HhutwBSemyUMQq52tVr7-WWRW4bg?rtime=mLGuukAd2kg) |
 | Lisää suunnitelmia ja muistiinpanoja | [GitHub Projects](https://github.com/KaritaLaine/Varastonhallinta/projects/1) |
 
+## Tietokantojen luominen
+
+Loimme yhdessä taulun ja kentät tietokantaan models.py-tiedostossa alla näkyvän esimerkin mukaisesti.
+
+```python
+# models.py
+
+class Tuote(models.Model):
+    nimike = models.CharField(max_length=50)
+    kappalemaara = models.IntegerField(validators=[MinValueValidator(1)], default=1)
+
+    def __str__(self):
+        return self.nimike
+```
+
+Sen jälkeen teimme tarvittavat migraatiot ja yhdistimme ne admin-näkymään, jotta voisimme lisätä niihin tietoa.
+
+```python
+# admin.py
+
+from .models import Tuote
+
+@admin.register(Tuote)
+class TuoteAdmin(admin.ModelAdmin):
+    pass
+```
 
 # WIP Karitan muistiinpanot
 
@@ -47,9 +73,21 @@ Sitten siirrytään lainaus.html-tiedostoon. Käyttämällä `extends-komentoa` 
 
 ### Tietokantojen luominen ja tulostus
 
-#### Modelit
+#### Modelit 
+Loimme yhdessä taulun ja kentät tietokantaan alla näkyvän esimerkin mukaisesti. Sen jälkeen teimme tarvittavat migraatiot ja yhdistimme ne admin-näkymään, jotta voisimme lisätä niihin tietoa.
+
+```python
+class Tuote(models.Model):
+    nimike = models.CharField(max_length=50)
+    kappalemaara = models.IntegerField(validators=[MinValueValidator(1)], default=1)
+
+    def __str__(self):
+        return self.nimike
+```
 
 #### Näkymät
+Tein modelille näkymän
+
 
 #### HTML
 
