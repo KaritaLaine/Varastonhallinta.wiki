@@ -2,7 +2,7 @@
 
 Aloitimme projektin yhteisellä suunnittelulla. Alla olevien suunnitelmien valmistuttua loimme Githubin puolelle tarvittavat branchit, ja asensimme yhdessä venvin ja djangon. [Loimme myös modelit ja yhdistimme ne admin näkymään.](https://github.com/KaritaLaine/Varastonhallinta/wiki#tietokantojen-luominen) Sen jälkeen jakauduimme tekemään projektia itsenäisesti omiin brancheihin.
 
-| Projektisuunnittelu | Linkki |
+| Projektisuunnitelma | Linkki |
 |--- | ---|
 | UI-prototyyppi | [Marvel](https://marvelapp.com/prototype/i0e0574/screen/85674304) |
 | Projektisuunnitelma | [Word-tiedosto](https://raseko-my.sharepoint.com/:w:/g/personal/44746_edu_raseko_fi/EfniOkP793xHrvPWQVd20icBH_e79VKSTnZPf0sgWO6kYA?e=xbX0YK)|
