@@ -1,6 +1,6 @@
 # Projektin aloitus
 
-Aloitimme projektin yhteisellä suunnittelulla. Alla olevien suunnitelmien valmistuttua loimme vielä SQL Power Architectilla tietokantasuunnitelman. Sen jälkeen loimme Githubin puolelle tarvittavat branchit, ja asensimme yhdessä venvin ja djangon. Loimme myös tarvittavat modelit ja yhdistimme ne admin-näkymään. Sen jälkeen jakauduimme tekemään projektia itsenäisesti omiin brancheihin.
+Aloitimme projektin yhteisellä suunnittelulla. Alla olevien suunnitelmien valmistuttua loimme vielä SQL Power Architectilla tietokantasuunnitelman. Sen jälkeen loimme Githubin puolelle tarvittavat branchit, ja asensimme yhdessä venvin ja djangon. [Loimme myös modelit ja yhdistimme ne admin-näkymään.](https://github.com/KaritaLaine/Varastonhallinta/wiki#tietokantojen-luominen) Sen jälkeen jakauduimme tekemään projektia itsenäisesti omiin brancheihin.
 
 | Projektisuunnittelu | Linkki |
 |--- | ---|
