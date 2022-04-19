@@ -97,7 +97,7 @@ Sitten siirrytään CSS-tiedostoon, jossa määritellään diville korkeus ja an
 
 ## Hyvä tietää..
 
-### CSS
+### CSS ja HTML
 #### Yhdistäminen CSS-tiedostoon
 `Load static` lataa staattiset tiedostot, mitkä voivat olla esim. kuvia, JavaScript- tai CSS-tiedostoja. Sen avulla voidaan linkata esim. CSS-tiedosto html-tiedostoon.
 
