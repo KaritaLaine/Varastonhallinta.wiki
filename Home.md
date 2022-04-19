@@ -38,7 +38,7 @@ class TuoteAdmin(admin.ModelAdmin):
     pass
 ```
 
-# WIP Karitan muistiinpanot
+# Karitan muistiinpanot
 
 ## Base
 
