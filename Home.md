@@ -146,5 +146,5 @@ Sitten siirrytään CSS-tiedostoon, jossa määritellään diville korkeus ja an
 
 Hakuominaisuuden dokumentointi on hoidettu [erillisellä wiki-sivulla](https://github.com/KaritaLaine/Varastonhallinta/wiki/Karitan-muistiinpanot:-hakuominaisuus). 
 
-### Lisää..
+## Lisää..
 [Lisää muistiinpanoja](https://github.com/KaritaLaine/Varastonhallinta/wiki/Karitan-muistiinpanot:-Hyv%C3%A4-tiet%C3%A4%C3%A4..) asioista, jotka ovat auttaneet minua.
