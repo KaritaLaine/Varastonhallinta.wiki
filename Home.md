@@ -1,6 +1,6 @@
 # Projektin aloitus
 
-Aloitimme projektin yhteisellä suunnittelulla. Alla olevien suunnitelmien valmistuttua loimme Githubin puolelle tarvittavat branchit, ja asensimme yhdessä venvin ja djangon. [Loimme myös modelit ja yhdistimme ne admin-näkymään.](https://github.com/KaritaLaine/Varastonhallinta/wiki#tietokantojen-luominen) Sen jälkeen jakauduimme tekemään projektia itsenäisesti omiin brancheihin.
+Aloitimme projektin yhteisellä suunnittelulla. Alla olevien suunnitelmien valmistuttua loimme Githubin puolelle tarvittavat branchit, ja asensimme yhdessä venvin ja djangon. [Loimme myös modelit ja yhdistimme ne admin näkymään.](https://github.com/KaritaLaine/Varastonhallinta/wiki#tietokantojen-luominen) Sen jälkeen jakauduimme tekemään projektia itsenäisesti omiin brancheihin.
 
 | Projektisuunnittelu | Linkki |
 |--- | ---|
@@ -26,7 +26,7 @@ class Tuote(models.Model):
         return self.nimike
 ```
 
-Sen jälkeen teimme tarvittavat migraatiot ja yhdistimme Tuote-taulun admin-näkymään, jotta voisimme lisätä sen kenttiin tietoa.
+Sen jälkeen teimme tarvittavat migraatiot ja yhdistimme Tuote-taulun admin näkymään, jotta voisimme lisätä sen kenttiin tietoa.
 
 ```python
 # admin.py
@@ -76,7 +76,7 @@ Sitten siirrytään lainaus.html-tiedostoon. Käyttämällä `extends-komentoa` 
 ![Taulukon luominen](https://i.imgur.com/rau3fQU.png)
 
 #### Views ja HTML
-Lisäsin lainaus-näkymään tuotteet nimisen muuttujan, johon tallennetaan objects.all()-komennon avulla kaikki Tuote-taulun sisällä olevat tiedot. Tuotteet lisätään context-dictionaryyn, eli sanakirjaan ja se palautetaan.
+Lisäsin lainaus näkymään tuotteet nimisen muuttujan, johon tallennetaan objects.all()-komennon avulla kaikki Tuote-taulun sisällä olevat tiedot. Tuotteet lisätään context-dictionaryyn, eli sanakirjaan ja se palautetaan.
 
 ```python
 # views.py
@@ -87,7 +87,7 @@ def lainaus(request):
     return render(request, 'lainaus.html', context)
 ```
 
-Sitten loin taulun. Tässä esimerkissä taulukon headeriin on lisätty yksi otsikko, Nimike. Taulukon bodyyn tulostetaan jokainen Tuote-taulun sisällä oleva nimike.
+Sitten loin taulun. Alla olevassa esimerkissä taulukon headeriin on lisätty yksi otsikko, Nimike. Taulukon bodyyn tulostetaan jokainen Tuote-taulun sisällä oleva nimike.
 
 ```html
 <!-- lainaus.html -->
@@ -144,7 +144,7 @@ Sitten siirrytään CSS-tiedostoon, jossa määritellään diville korkeus ja an
 ![Hakuominaisuus](https://i.imgur.com/6Gf1bfu.gif)
 
 #### Views ja urls
-Ekaksi lisätään uusi tuotehaku-näkymä. 
+Ensinlisätään uusi tuotehaku näkymä. 
 
 ```python
 # views.py
@@ -161,7 +161,7 @@ def tuotehaku(request):
 
 `Haku_str`-muuttujaan tallennetaan python dictionaryksi muutettu hakuteksti. `Tuotteet`-muuttujaan tallennetaan hakuteksti, joka sisältää Tuote-taulussa olevaa sisältöä. Sitten tiedot tallenetaan data-muuttujaan, joka `palautetaan JSON-muodossa`.
 
-Linkataan näkymä urls.py-tiedostoon. `Csrf_exempt` vastaanottaa tietoja lainaus-sivulta POST-pyynnön kautta.
+Linkataan näkymä urls.py-tiedostoon. `Csrf_exempt` vastaanottaa tietoja lainaussivulta POST-pyynnön kautta.
 
 ```python
 # urls.py
@@ -184,7 +184,7 @@ Lisätään lainaus.html-tiedostoon tekstikenttä, jonka `id`:ksi asetetaan "hak
 
 ![tekstikenttä](https://i.imgur.com/0BCnJmH.png)
 
-Luodaan toinen samallainen [lainaus-taulu](https://github.com/KaritaLaine/Varastonhallinta/wiki#taulukon-luominen). Asetetaan molempien ympärille erinimiset divit.
+Luodaan toinen samallainen [lainaus taulu](https://github.com/KaritaLaine/Varastonhallinta/wiki#taulukon-luominen). Asetetaan molempien ympärille erinimiset divit.
 
 ![Toinen taulu](https://i.imgur.com/x0874Dl.png)
 
