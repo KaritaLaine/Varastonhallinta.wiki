@@ -76,7 +76,7 @@ Sitten siirrytään lainaus.html-tiedostoon. Käyttämällä `extends-komentoa` 
 ![Taulukon luominen](https://i.imgur.com/rau3fQU.png)
 
 #### Views ja HTML
-Lisäsin lainaus näkymään tuotteet nimisen muuttujan, johon tallennetaan objects.all()-komennon avulla kaikki Tuote-taulun sisällä olevat tiedot. Tuotteet lisätään context-dictionaryyn, eli sanakirjaan ja se palautetaan.
+Lisäsin lainaus näkymään `tuotteet` nimisen muuttujan, johon tallennetaan `objects.all()`-komennon avulla kaikki Tuote-taulun sisällä olevat tiedot. Tuotteet lisätään `context-dictionaryyn`, eli sanakirjaan ja se palautetaan.
 
 ```python
 # views.py
@@ -87,7 +87,7 @@ def lainaus(request):
     return render(request, 'lainaus.html', context)
 ```
 
-Sitten loin taulun. Alla olevassa esimerkissä taulukon headeriin on lisätty yksi otsikko, Nimike. Taulukon bodyyn tulostetaan jokainen Tuote-taulun sisällä oleva nimike.
+Sitten loin taulun. Alla olevassa esimerkissä taulukon `headeriin` on lisätty yksi otsikko, Nimike. Taulukon `bodyyn` tulostetaan jokainen Tuote-taulun sisällä oleva nimike.
 
 ```html
 <!-- lainaus.html -->
@@ -112,7 +112,7 @@ Sitten loin taulun. Alla olevassa esimerkissä taulukon headeriin on lisätty yk
 ![Scroll-ominaisuus](https://i.imgur.com/ftU0CA0.gif)
 
 #### HTML ja CSS
-Scroll-ominaisuus hoituu helposti pelkän CSS:n ja HTML:n avulla. Ekaksi luodaan html-tiedostoon divi objektin ympärille, johon halutaan scroll. Tässä tapauksessa se halutaan taulukkoon.
+Scroll-ominaisuus hoituu helposti pelkän CSS:n ja HTML:n avulla. Ekaksi luodaan html-tiedostoon `wrapper-div` objektin ympärille, johon halutaan scroll. Tässä tapauksessa se halutaan taulukkoon.
 
 ```html
 <div class="scroll-wrapper">
@@ -131,7 +131,7 @@ Scroll-ominaisuus hoituu helposti pelkän CSS:n ja HTML:n avulla. Ekaksi luodaan
 </div>
 ```
 
-Sitten siirrytään CSS-tiedostoon, jossa määritellään diville korkeus ja annetaan overflow-y:lle arvo scroll, mikä tarkoittaa, että elementille luodaan scroll jos divin sisällä olevat elementit vuotavat yli ylä- tai alareunasta.
+Sitten siirrytään CSS-tiedostoon, jossa määritellään diville korkeus ja annetaan `overflow-y:lle` arvo `scroll`, mikä tarkoittaa, että elementille luodaan scroll jos divin sisällä olevat elementit vuotavat yli ylä- tai alareunasta.
 
 ```css
 .scroll-wrapper {
