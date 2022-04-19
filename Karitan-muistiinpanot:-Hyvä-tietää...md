@@ -1,6 +1,6 @@
 Muistiinpanoja asioista, jotka ovat auttaneet minua projektin kanssa.
 
-## CSS ja HTML
+## CSS
 ### Yhdistäminen CSS-tiedostoon
 `Load static` lataa staattiset tiedostot, mitkä voivat olla esim. kuvia, JavaScript- tai CSS-tiedostoja. Sen avulla voidaan linkata esim. CSS-tiedosto html-tiedostoon.
 
