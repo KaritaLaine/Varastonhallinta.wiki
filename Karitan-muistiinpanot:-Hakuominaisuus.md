@@ -35,7 +35,7 @@ urlpatterns = [
 
 ## HTML
 
-Lisätään lainaus.html-tiedostoon tekstikenttä, jonka `id`:ksi asetetaan "hakukentta". Classien tai id:n avulla on helppo käsitellä objekteja JavaScriptin puolella.
+Lisätään lainaus.html-tiedostoon tekstikenttä, jonka `id`:ksi asetetaan "hakukentta". Sen avulla sitä voidaan käsitellä JavaScriptin puolella.
 
 ```html
 <body>
