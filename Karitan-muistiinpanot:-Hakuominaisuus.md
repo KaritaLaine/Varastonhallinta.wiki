@@ -49,7 +49,7 @@ Luodaan lainaussivulle toinen samallainen lainaustaulu. Asetetaan molempien ymp�
 
 ![Toinen taulu](https://i.imgur.com/x0874Dl.png)
 
-Alla esimerkki toisesta taulusta, eli `tulos-taulusta`, joka tulee näkyville kun löytyy hakua vastaavia tuloksia. Lisätään taulukon bodyyn vielä `table-body`-class, joka täytetään JavaScript-tiedostossa.
+Alla esimerkki toisesta taulusta, eli `tulos-taulusta`, joka tulee näkyville, kun löytyy hakua vastaavia tuloksia. Lisätään taulukon bodyyn vielä `table-body`-class, joka täytetään JavaScript-tiedostossa.
 
 ```html
 <div class="tulos-taulu">
@@ -127,7 +127,6 @@ Jos hakua vastaavaa dataa ei ole, palautetaan sivulle `eiTulosta` block. Muutoin
 ```JavaScript
                 if (data.length === 0) {
                     eiTulosta.style.display = "block";
-                    taulukkoTulos.style.display = "none";
                 } else {
                     eiTulosta.style.display = "none";
                     data.forEach((tuote) => {
