@@ -45,7 +45,7 @@ Lisätään lainaus.html-tiedostoon tekstikenttä, jonka `id`:ksi asetetaan "hak
 
 ![tekstikenttä](https://i.imgur.com/0BCnJmH.png)
 
-Luodaan lainaussivulle toinen samallainen lainaustaulu. Asetetaan molempien ympärille erinimiset divit.
+Luodaan lainaussivulle toinen samallainen lainaustaulu. Asetetaan molempien ympärille divit, joilla on eriniminen class.
 
 ![Toinen taulu](https://i.imgur.com/x0874Dl.png)
 
