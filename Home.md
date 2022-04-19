@@ -144,7 +144,7 @@ Sitten siirrytään CSS-tiedostoon, jossa määritellään diville korkeus ja an
 ![Hakuominaisuus](https://i.imgur.com/6Gf1bfu.gif)
 
 #### Views ja urls
-Ensinlisätään uusi tuotehaku näkymä. 
+Aloitetaan lisäämällä uusi tuotehaku näkymä. 
 
 ```python
 # views.py
