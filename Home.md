@@ -210,7 +210,15 @@ Alla esimerkki toisesta taulusta, eli `tulos-taulusta`, joka tulee näkyville ku
 </div>
 ```
 
-Ladataan staattiset tiedostot ja linkataan `hakukentta.js`-tiedosto scripts-blockin sisälle.
+Lisätään vielä `ei-tulosta`-div, joka näytetään jos hakua vastaavaa tulosta ei löydy.
+
+```html
+<div class="ei-tulosta">
+    <p> Ei hakutulosta </p>
+</div>
+```
+
+Lopuksi ladataan staattiset tiedostot ja linkataan `hakukentta.js`-tiedosto scripts-blockin sisälle.
 
 ```html
 {% load static %}
@@ -266,10 +274,7 @@ Jos hakua vastaavaa dataa ei ole, palautetaan sivulle eiTulosta block. Muutoin p
                     data.forEach((tuote) => {
                         tbody.innerHTML += `
                         <tr>
-                            <td>${tuote.tuotekuva}</td>
                             <td>${tuote.nimike}</td>
-                            <td>${tuote.kappalemaara}</td>
-                            <td> - </td>
                         </tr>`;
                     });
                 }
@@ -281,7 +286,6 @@ Kun hakuarvo on pienempi kuin 0, palataan normaaliin näkymään (piiloitetaan t
 } else {
         taulukkoTulos.style.display = "none";
         lainausTaulukko.style.display = "block";
-        eiTulosta.style.display = "none";
     }
 });
 ```
