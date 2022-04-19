@@ -12,7 +12,7 @@ Aloitimme projektin yhteisellä suunnittelulla. Alla olevien suunnitelmien valmi
 
 ## Tietokantojen luominen
 
-Loimme yhdessä taulun ja kentät tietokantaan models.py-tiedostossa alla näkyvän esimerkin mukaisesti.
+Loimme yhdessä taulut ja kentät tietokantaan models.py-tiedostossa. Alla näkyvässä esimerkissä on Tuote-taulu, jossa on kaksi kenttää, nimike ja kappelemaara.
 
 ```python
 # models.py
@@ -25,7 +25,7 @@ class Tuote(models.Model):
         return self.nimike
 ```
 
-Sen jälkeen teimme tarvittavat migraatiot ja yhdistimme ne admin-näkymään, jotta voisimme lisätä niihin tietoa.
+Sen jälkeen teimme tarvittavat migraatiot ja yhdistimme Tuote-taulun admin-näkymään, jotta voisimme lisätä sen kenttiin tietoa.
 
 ```python
 # admin.py
