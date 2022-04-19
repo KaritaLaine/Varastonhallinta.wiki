@@ -1,4 +1,4 @@
-> Muistiinpanoja asioista, jotka ovat auttaneet minua projektin kanssa.
+Muistiinpanoja asioista, jotka ovat auttaneet minua projektin kanssa.
 
 ## CSS ja HTML
 ### Yhdistäminen CSS-tiedostoon
