@@ -69,7 +69,7 @@ Alla esimerkki toisesta taulusta, eli `tulos-taulusta`, joka tulee näkyville, k
 </div>
 ```
 
-Lisätään vielä `ei-tulosta`-div, joka näytetään jos hakua vastaavaa tulosta ei löydy.
+Lisätään vielä `ei-tulosta`-div, joka näytetään, jos hakua vastaavaa tulosta ei löydy.
 
 ```html
 <div class="ei-tulosta">
