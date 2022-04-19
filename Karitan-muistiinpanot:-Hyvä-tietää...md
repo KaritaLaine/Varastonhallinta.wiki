@@ -1,5 +1,4 @@
-# Hyvä tietää..
-Muistiinpanoja asioista, jotka ovat auttaneet minua projektin ohessa.
+> Muistiinpanoja asioista, jotka ovat auttaneet minua projektin kanssa.
 
 ## CSS ja HTML
 ### Yhdistäminen CSS-tiedostoon
