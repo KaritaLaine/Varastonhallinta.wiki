@@ -31,8 +31,6 @@ Sen jälkeen teimme tarvittavat migraatiot ja yhdistimme Tuote-taulun admin näk
 ```python
 # admin.py
 
-import json
-from django.http import JsonResponse
 from .models import Tuote
 
 @admin.register(Tuote)
@@ -151,6 +149,8 @@ Aloitetaan lisäämällä uusi tuotehaku näkymä.
 ```python
 # views.py
 
+import json
+from django.http import JsonResponse
 from .models import Tuote
 
 def tuotehaku(request):
