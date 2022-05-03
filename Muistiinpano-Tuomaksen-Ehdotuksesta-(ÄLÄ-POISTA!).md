@@ -38,3 +38,47 @@ class Tuote(models.Model):
     kustannuspaikka = models.CharField(max_length=30, null=True, blank=True)
     takuuaika = models.DateField(null=True, blank=True, verbose_name="takuun päättymispäivä")
 ```
+
+TOINEN PUOLISKO
+
+```python
+class Varastotapahtuma(models.Model):
+    tyyppi = models.CharField(max_length=10, choices=[
+        ('lainaus', 'Lainaus'),
+        ('palautus', 'Palautus'),
+        ('poistot', 'Poistot'),
+        ('lisays', 'Lisäys'),
+        ])
+    tuote = models.ForeignKey(Tuote, on_delete=models.RESTRICT)
+    maara = models.IntegerField(
+        verbose_name="määrä",
+        help_text="Lainauksille ja poistoille negatiivinen, lisäyksille ja palautuksille positiivinen")
+    arkistotunnus = models.CharField(max_length=50)
+    varasto = models.ForeignKey(Varasto, on_delete=models.RESTRICT)
+    aikaleima = models.DateField(default=datetime.date.today) # mielummin ehkä -> auto_now=True
+    asiakas = models.ForeignKey(Henkilo, related_name="asiakas", on_delete=models.RESTRICT)
+    varastonhoitaja = models.ForeignKey(Henkilo, related_name="varastonhoitaja", on_delete=models.RESTRICT)
+
+    class Meta:
+        verbose_name_plural = "Varastotapahtumat"
+
+    def __str__(self):
+        if self.tyyppi == 'lainaus':
+            return f"{self.asiakas} lainasi tuotteen {self.tuote}"
+        elif self.tyyppi == 'palautus':
+            return f"{self.asiakas} palautti tuotteen {self.tuote}"
+        elif self.tyyppi == 'poistot':
+            return f"{self.varastonhoitaja} poisti tuotteen {self.tuote}"
+        else:
+            return f"{self.varastonhoitaja} lisäsi tuotteen {self.tuote}"
+
+
+class Lainaus(models.Model):
+    tuote = models.ForeignKey(Tuote, on_delete=models.RESTRICT)
+    lainaaja = models.ForeignKey(Henkilo, on_delete=models.RESTRICT)
+    lainaustapahtuma = models.ForeignKey(Varastotapahtuma, on_delete=models.RESTRICT)
+    palautuspaiva = models.DateField(
+        verbose_name="palautuspäivä",
+        help_text="Päivä jona tuote tulisi viimeistään palauttaa")
+
+```
