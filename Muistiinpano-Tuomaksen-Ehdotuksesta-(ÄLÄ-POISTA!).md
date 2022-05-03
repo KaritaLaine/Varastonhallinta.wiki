@@ -39,7 +39,7 @@ class Tuote(models.Model):
     takuuaika = models.DateField(null=True, blank=True, verbose_name="takuun päättymispäivä")
 ```
 
-TOINEN PUOLISKO
+## TOINEN PUOLISKO
 
 ```python
 class Varastotapahtuma(models.Model):
@@ -80,5 +80,4 @@ class Lainaus(models.Model):
     palautuspaiva = models.DateField(
         verbose_name="palautuspäivä",
         help_text="Päivä jona tuote tulisi viimeistään palauttaa")
-
 ```
