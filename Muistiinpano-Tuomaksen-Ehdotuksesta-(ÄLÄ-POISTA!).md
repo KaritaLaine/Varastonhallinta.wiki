@@ -7,12 +7,6 @@ Tuomaksen ehdotuksessa Tuote model ja yksittäinen tuote olisivat erillisissä m
 ```python
 # Django models.py
 class TuoteNimike(models.Model):
-    # SIIRRÄ FORMIN PUOLELLE
-    # def hankintapaiva_validaattori(arvo):
-    #     if arvo > datetime.date.today():
-    #         raise ValidationError("Hankintapäivä ei voi olla tulevaisuudessa")
-    #     return arvo
-
     nimi = models.CharField(max_length=100)
     valmistaja = models.CharField(max_length=100, null=True, blank=True)
     tuotekuva = models.ImageField(upload_to="tuotekuvat", null=True, blank=True)
