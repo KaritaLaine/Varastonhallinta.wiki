@@ -1,4 +1,6 @@
-# 
+# PROTO
+
+Tässä pieni proto versiosta jossa voi olla monta samaa tuotetta, ja lainassa & koululla olevista tuotteista voi molemmista pitää kirjaa. **VASTA PROTO, EI TÄYDELLINEN!**
 
 ## models.py
 
