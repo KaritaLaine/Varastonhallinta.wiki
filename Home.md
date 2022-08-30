@@ -29,7 +29,7 @@ class Tuote(models.Model):
 Sen jälkeen teimme tarvittavat migraatiot ja yhdistimme Tuote-taulun admin näkymään, jotta voisimme lisätä sen kenttiin tietoa.
 
 ```python
-# Ladataan Tuote-moduli
+# Ladataan admin.py-tiedostoon Tuote-taulu
 from .models import Tuote
 
 # Yhdistetään Tuote-taulu admin näkymään
