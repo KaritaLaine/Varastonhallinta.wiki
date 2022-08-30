@@ -150,10 +150,9 @@ Hakuominaisuuden dokumentointi on hoidettu [erillisellä wiki-sivulla](https://g
 
 #### Suunnitelma
 
+Ideana oli luoda mahdollisimman yksinkertainen ja käyttäjäystävällinen etusivu. Suunnitelman olisi voinut luoda huolellisemmin paremmalla sovelluksella, mutta tässä paint luonnos, johon päädyttiin yhteisymmärryksessä ryhmän kanssa.
+
 ![Etusivun suunnitelma](https://i.imgur.com/kWLtPvL.png)
-
-Ideana oli luoda mahdollisimman yksinkertainen etusivu, jota on helppo lukea. Suunnitelman olisi voinut luoda huolellisemmin, mutta tässä luonnos, johon päädyttiin yhteisymmärryksessä ryhmän kanssa.
-
 
 Pohdimme vielä, että ovatko suunnitelmassa olevat linkki-napit turhia. Periaatteessa koko neliö-elementti voisi toimia nappina. Päätin tehdä kaksi eri versiota, joista voisimme sitten päättää, että kumpi on järkevämpi. Napilla, vai ilman.
 
@@ -162,7 +161,7 @@ Pohdimme vielä, että ovatko suunnitelmassa olevat linkki-napit turhia. Periaat
 
 #### Lopputulos 
 
-Päädyimme napilliseen ratkaisuun, jotta käyttäjä varmasti ymmärtäisi objektien olevan klikattavia. Lisäsin myös kuviin polun niitä vastaaville sivuille.
+Päädyimme kuitenkin napilliseen ratkaisuun, jotta käyttäjä varmasti ymmärtäisi objektien olevan klikattavia. Lisäsin myös kuviin polun niitä vastaaville sivuille.
 
 ![Lopputulos](https://i.imgur.com/9WnD2XW.gif)
 
