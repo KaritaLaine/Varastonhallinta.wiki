@@ -2,14 +2,14 @@
 
 Aloitimme projektin yhteisellä suunnittelulla. Alla olevien suunnitelmien valmistuttua loimme Githubin puolelle tarvittavat branchit, ja asensimme yhdessä venvin ja djangon. [Loimme myös modelit ja yhdistimme ne admin näkymään.](https://github.com/KaritaLaine/Varastonhallinta/wiki#tietokantojen-luominen) Sen jälkeen jakauduimme tekemään projektia itsenäisesti omiin brancheihin.
 
-| Projektisuunnitelma | Linkki |
-|--- | ---|
-| UI-prototyyppi | [Marvel](https://marvelapp.com/prototype/i0e0574/screen/85674304) |
-| Projektisuunnitelma | [Word-tiedosto](https://raseko-my.sharepoint.com/:w:/g/personal/44746_edu_raseko_fi/EfniOkP793xHrvPWQVd20icBH_e79VKSTnZPf0sgWO6kYA?e=xbX0YK)|
+| Projektisuunnitelma                               | Linkki                                                            |
+|---------------------------------------------------| ------------------------------------------------------------------|
+| UI-prototyyppi                                    | [Marvel](https://marvelapp.com/prototype/i0e0574/screen/85674304) |
+| Projektisuunnitelma                               | [Word-tiedosto](https://raseko-my.sharepoint.com/:w:/g/personal/44746_edu_raseko_fi/EfniOkP793xHrvPWQVd20icBH_e79VKSTnZPf0sgWO6kYA?e=xbX0YK)|
 | Projektin sidosryhmät, SWOT, PESTE, riskianalyysi | [PowerPoint-esitys](https://raseko-my.sharepoint.com/:p:/g/personal/44746_edu_raseko_fi/EXGHTnLveVtMpy2W6k8FKvEBPTrCTce6YB9c0lqJ81zDYQ?e=iZNi4g) |
-| Käyttäjäprofiileja ja käyttäjäpolkuja | [PowerPoint-esitys](https://raseko-my.sharepoint.com/:p:/g/personal/44746_edu_raseko_fi/Efv-S8HTD-9Ao3u_b1HhutwBSemyUMQq52tVr7-WWRW4bg?rtime=mLGuukAd2kg) |
-| Lisää suunnitelmia ja muistiinpanoja | [GitHub Projects](https://github.com/KaritaLaine/Varastonhallinta/projects/1) |
-| Tietokantasuunnitelma | [Google Drive](https://drive.google.com/file/d/1-wqowYi-yPCYEafHNdTzWsUV80RWQTeJ/view)
+| Käyttäjäprofiileja ja käyttäjäpolkuja             | [PowerPoint-esitys](https://raseko-my.sharepoint.com/:p:/g/personal/44746_edu_raseko_fi/Efv-S8HTD-9Ao3u_b1HhutwBSemyUMQq52tVr7-WWRW4bg?rtime=mLGuukAd2kg) |
+| Lisää suunnitelmia ja muistiinpanoja              | [GitHub Projects](https://github.com/KaritaLaine/Varastonhallinta/projects/1) |
+| Tietokantasuunnitelma                             | [Google Drive](https://drive.google.com/file/d/1-wqowYi-yPCYEafHNdTzWsUV80RWQTeJ/view)
 
 ## Tietokantojen luominen
 
