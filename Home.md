@@ -47,26 +47,27 @@ Loin projektin perusrakenteen erilliseen base.html-tiedostoon. `Base`, eli pohja
 Esim. jotta header ja footer näkyisi lainaussivulla siten, ettei koodia tarvitse toistaa, olen määrittänyt base.html:n sisälle `block content` headerin ja footerin väliin. Blockit mahdollistavat niiden sisällä olevan datan periytymisen.
 
 ```html   
-<header> 
-    <p> header </p> 
-</header>
+<header> header </header>
 
 {% block content %} {% endblock content %}
 
-<footer> 
-    <p> footer </p> 
-</footer>
+<footer> footer </footer>
 ```
 
 Sitten siirrytään lainaus.html-tiedostoon. Käyttämällä `extends-komentoa` lainaussivu perii base.html:n mallin. Sen jälkeen block content voidaan täyttää tiedolla, jota halutaan headerin ja footerin sisään.
 
 ```html   
 {% extends "base.html" %}
+
+<!-- Tähän peritään header -->
+
 {% block content %}
-<body>
-    <h1> Lainaussivu </h1>
-</body>
+    <body>
+        <h1> Lainaussivu </h1>
+    </body>
 {% endblock content %}
+
+<!-- Ja tähän footer. Block contentin sisälle lisätään kaikki sen väliin haluttava "koodi". -->
 ```
 
 
