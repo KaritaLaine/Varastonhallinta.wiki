@@ -11,28 +11,28 @@ Aloitimme projektin yhteisellä suunnittelulla. Alla olevien suunnitelmien valmi
 | Lisää suunnitelmia ja muistiinpanoja              | [GitHub Projects](https://github.com/KaritaLaine/Varastonhallinta/projects/1) |
 | Tietokantasuunnitelma                             | [Google Drive](https://drive.google.com/file/d/1-wqowYi-yPCYEafHNdTzWsUV80RWQTeJ/view)
 
+
+
 ## Tietokantojen luominen
 
-Loimme yhdessä taulut ja kentät tietokantaan models.py-tiedostossa. Alla näkyvässä esimerkissä on Tuote-taulu, jossa on kaksi kenttää, nimike ja kappelemaara.
+Loimme puhelun kautta yhdessä taulut ja kentät tietokantaan models.py-tiedostossa. Alla näkyvässä esimerkissä on Tuote-taulu, jossa on kaksi kenttää, nimike ja kappelemaara.
 
 ```python
-# models.py
-
+# Luodaan Tuote-taulu
 class Tuote(models.Model):
+
+    # Lisätään tauluun kaksi kenttää, nimike ja kappalemaara
     nimike = models.CharField(max_length=50)
     kappalemaara = models.IntegerField(validators=[MinValueValidator(1)], default=1)
-
-    def __str__(self):
-        return self.nimike
 ```
 
 Sen jälkeen teimme tarvittavat migraatiot ja yhdistimme Tuote-taulun admin näkymään, jotta voisimme lisätä sen kenttiin tietoa.
 
 ```python
-# admin.py
-
+# Ladataan Tuote-moduli
 from .models import Tuote
 
+# Yhdistetään Tuote-taulu admin näkymään
 @admin.register(Tuote)
 class TuoteAdmin(admin.ModelAdmin):
     pass
@@ -42,7 +42,7 @@ class TuoteAdmin(admin.ModelAdmin):
 
 ## Base
 
-Aloitin luomalla projektin perusrakenteen erilliseen base.html-tiedostoon. `Base`, eli pohja toimii kehyksenä kaikille sovelluksen sivuille. Siinä asetetaan esim. header, sekä footer ja se tarjoaa muokattavan rungon kaikille sivuille. Sen avulla meidän ei tarvitse kopioida samaa koodia uudelleen jokaiselle sivulle.
+Loin projektin perusrakenteen erilliseen base.html-tiedostoon. `Base`, eli pohja toimii kehyksenä kaikille sovelluksen sivuille. Siinä asetetaan esim. header, sekä footer ja se tarjoaa muokattavan rungon kaikille sivuille. Sen avulla meidän ei tarvitse kopioida samaa koodia uudelleen jokaiselle sivulle.
 
 Esim. jotta header ja footer näkyisi lainaussivulla siten, ettei koodia tarvitse toistaa, olen määrittänyt base.html:n sisälle `block content` headerin ja footerin väliin. Blockit mahdollistavat niiden sisällä olevan datan periytymisen.
 
@@ -76,31 +76,33 @@ Sitten siirrytään lainaus.html-tiedostoon. Käyttämällä `extends-komentoa` 
 ![Taulukon luominen](https://i.imgur.com/rau3fQU.png)
 
 #### Views ja HTML
-Lisäsin lainaus näkymään `tuotteet` nimisen muuttujan, johon tallennetaan `objects.all()`-komennon avulla kaikki Tuote-taulun sisällä olevat tiedot. Tuotteet lisätään `context-dictionaryyn`, eli sanakirjaan ja se palautetaan.
+Lisäsin views.py-tiedostoon `tuotteet` nimisen muuttujan, johon tallennetaan `objects.all()`-komennon avulla kaikki Tuote-taulun sisällä olevat tiedot. Tuotteet lisätään `context-dictionaryyn`, eli sanakirjaan ja se palautetaan.
 
 ```python
-# views.py
-
+# Lainaussivun näkymä
 def lainaus(request):
+
+    # Tallennetaan koko Tuote-taulun sisältö tuotteet muuttujaan, ja lisätään se context-sanakirjaan.
     tuotteet = Tuote.objects.all()
     context = {'tuotteet':tuotteet,}
     return render(request, 'lainaus.html', context)
 ```
 
-Sitten loin taulun. Alla olevassa esimerkissä taulukon `headeriin` on lisätty yksi otsikko, Nimike. Taulukon `bodyyn` tulostetaan jokainen Tuote-taulun sisällä oleva nimike.
+Sitten loin taulun lainaussivun html-tiedostoon. Alla olevassa esimerkissä taulukon `headeriin` on lisätty yksi otsikko, Nimike. Taulukon `bodyyn` tulostetaan jokainen Tuote-taulun sisällä oleva nimike.
 
 ```html
-<!-- lainaus.html -->
-
 <table>
     <thead>
+        <!--  -->
         <tr>
            <th>Nimike</th>
         </tr>
     </thead>
     <tbody>
+        <!-- Käydään läpi jokainen tuote tuotteet-sanakirjassa -->
         {%for tuote in tuotteet%}
            <tr>
+              <!-- Tulostaan tuotteen nimike -->
               <th>{{tuote.nimike}}</th>
            </tr>
         {%endfor%}
@@ -117,16 +119,7 @@ Scroll-ominaisuus hoituu helposti pelkän CSS:n ja HTML:n avulla. Ekaksi luodaan
 ```html
 <div class="scroll-wrapper">
     <table>
-        <thead>
-             <tr>
-                <th>objekti..</th>
-             </tr>
-         </thead>
-         <tbody>
-             <tr>
-                <th>objekti..</th>
-             </tr>
-         </tbody>
+        <!-- taulun sisältö.. -->
     </table>
 </div>
 ```
