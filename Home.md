@@ -146,7 +146,9 @@ Sitten siirrytään CSS-tiedostoon, jossa määritellään diville korkeus ja an
 
 Hakuominaisuuden dokumentointi on hoidettu [erillisellä wiki-sivulla](https://github.com/KaritaLaine/Varastonhallinta/wiki/Karitan-muistiinpanot:-hakuominaisuus). 
 
-### Etusivu - suunnitelma ja lopputulos
+### Etusivu 
+
+#### Suunnitelma
 
 ![Etusivun suunnitelma](https://i.imgur.com/kWLtPvL.png)
 
@@ -159,10 +161,9 @@ Pohdimme vielä, että ovatko suunnitelmassa olevat linkki-napit turhia. Periaat
 
 Lopulta päädyimme napilliseen, jotta käyttäjä varmasti ymmärtäisi objektien olevan klikattavia. Lisäsin myös kuviin polun niitä vastaaville sivuille.
 
+#### Lopputulos 
+
 ![Lopputulos](https://i.imgur.com/9WnD2XW.gif)
-
-Lopputulos näytti tältä.
-
 
 
 
