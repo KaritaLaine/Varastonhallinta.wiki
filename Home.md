@@ -146,22 +146,23 @@ Sitten siirrytään CSS-tiedostoon, jossa määritellään diville korkeus ja an
 
 Hakuominaisuuden dokumentointi on hoidettu [erillisellä wiki-sivulla](https://github.com/KaritaLaine/Varastonhallinta/wiki/Karitan-muistiinpanot:-hakuominaisuus). 
 
+
 ### Etusivu 
 
 #### Suunnitelma
 
-Ideana oli luoda mahdollisimman yksinkertainen ja käyttäjäystävällinen etusivu. Suunnitelman olisi voinut luoda huolellisemmin paremmalla sovelluksella, mutta tässä paint luonnos, johon päädyttiin yhteisymmärryksessä ryhmän kanssa.
+Ideana oli luoda mahdollisimman yksinkertainen ja käyttäjäystävällinen etusivu. Tein suunnitelman paintissa, mikä ei ole paras tapa, mutta riitti idean välittämiseen ryhmäläisille.
 
 ![Etusivun suunnitelma](https://i.imgur.com/kWLtPvL.png)
 
-Pohdimme vielä, että ovatko suunnitelmassa olevat linkki-napit turhia. Periaatteessa koko neliö-elementti voisi toimia nappina. Päätin tehdä kaksi eri versiota, joista voisimme sitten päättää, että kumpi on järkevämpi. Napilla, vai ilman.
+Ryhmän kesken pohdimme, että ovatko suunnitelmassa olevat linkki-napit turhia. Periaatteessa koko neliö-elementti voisi toimia nappina. Päätin tehdä kaksi eri versiota, joista voisimme sitten päättää, että kumpi on järkevämpi. Napilla, vai ilman.
 
 ![Vertailukuva](https://i.imgur.com/4t5n5Am.png)
 
 
 #### Lopputulos 
 
-Päädyimme kuitenkin napilliseen ratkaisuun, jotta käyttäjä varmasti ymmärtäisi objektien olevan klikattavia. Lisäsin myös kuviin polun niitä vastaaville sivuille.
+Päädyimme napilliseen ratkaisuun, jotta käyttäjä varmasti ymmärtäisi objektien olevan klikattavia. Lisäsin myös kuviin polun niitä vastaaville sivuille.
 
 ![Lopputulos](https://i.imgur.com/9WnD2XW.gif)
 
