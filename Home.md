@@ -93,7 +93,6 @@ Sitten loin taulun lainaussivun html-tiedostoon. Alla olevassa esimerkissä taul
 ```html
 <table>
     <thead>
-        <!--  -->
         <tr>
            <th>Nimike</th>
         </tr>
@@ -102,7 +101,7 @@ Sitten loin taulun lainaussivun html-tiedostoon. Alla olevassa esimerkissä taul
         <!-- Käydään läpi jokainen tuote tuotteet-sanakirjassa -->
         {%for tuote in tuotteet%}
            <tr>
-              <!-- Tulostaan tuotteen nimike -->
+              <!-- Tulostetaan jokainen tuotteet-sanakirjassa oleva nimike -->
               <th>{{tuote.nimike}}</th>
            </tr>
         {%endfor%}
