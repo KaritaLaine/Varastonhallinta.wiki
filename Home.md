@@ -9,7 +9,7 @@ Aloitimme projektin yhteisellä suunnittelulla. Alla olevien suunnitelmien valmi
 | Projektin sidosryhmät, SWOT, PESTE, riskianalyysi | [PowerPoint-esitys](https://raseko-my.sharepoint.com/:p:/g/personal/44746_edu_raseko_fi/EXGHTnLveVtMpy2W6k8FKvEBPTrCTce6YB9c0lqJ81zDYQ?e=iZNi4g) |
 | Käyttäjäprofiileja ja käyttäjäpolkuja             | [PowerPoint-esitys](https://raseko-my.sharepoint.com/:p:/g/personal/44746_edu_raseko_fi/Efv-S8HTD-9Ao3u_b1HhutwBSemyUMQq52tVr7-WWRW4bg?rtime=mLGuukAd2kg) |
 | Lisää suunnitelmia ja muistiinpanoja              | [GitHub Projects](https://github.com/KaritaLaine/Varastonhallinta/projects/1) |
-| Tietokantasuunnitelma                             | [Google Drive](https://drive.google.com/file/d/1-wqowYi-yPCYEafHNdTzWsUV80RWQTeJ/view)
+| Tietokantasuunnitelma                             | [Google Drive](https://drive.google.com/file/d/1-wqowYi-yPCYEafHNdTzWsUV80RWQTeJ/view) |
 
 
 
@@ -37,6 +37,8 @@ from .models import Tuote
 class TuoteAdmin(admin.ModelAdmin):
     pass
 ```
+
+
 
 # Karitan muistiinpanot
 
@@ -69,6 +71,7 @@ Sitten siirrytään lainaus.html-tiedostoon. Käyttämällä `extends-komentoa` 
 
 <!-- Ja tähän footer. Block contentin sisälle lisätään kaikki sen väliin haluttava "koodi". -->
 ```
+
 
 
 ## Lainaussivu 
@@ -133,11 +136,14 @@ Sitten siirrytään CSS-tiedostoon, jossa määritellään diville korkeus ja an
 }
 ```
 
+
+
 ### Hakuominaisuus
 
 ![Hakuominaisuus](https://i.imgur.com/6Gf1bfu.gif)
 
 Hakuominaisuuden dokumentointi on hoidettu [erillisellä wiki-sivulla](https://github.com/KaritaLaine/Varastonhallinta/wiki/Karitan-muistiinpanot:-hakuominaisuus). 
+
 
 
 ### Etusivu 
