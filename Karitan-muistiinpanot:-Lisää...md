@@ -22,6 +22,8 @@ Muistiinpanoja asioista, jotka ovat osottautuneet hyödyllisiksi..
 
 Esimerkki simppelistä header-flexboksista:
 
+![Esimerkkikuva](https://user-images.githubusercontent.com/88830928/187446915-6cd1b8bd-3081-4005-af88-c1b13dc7fb3e.png)
+
 ```css 
 header {
   display: flex;
@@ -31,7 +33,3 @@ header {
 ```
 
 Flexbox luodaan ensin `display`-elementillä, jolla headerille annetaan flex-ominaisuudet. `Justify-content: space-between` tasaa flexin sisällä olevat elementit niin, että niiden väliin jää mahdollisimman paljon tilaa. `Align-items: center` keskittää flexin sisällä olevat elementit.
-
-Alla vielä kuvaesimerkki erilaisista `justify-content` tasauksista.
-
-![align-items](https://i.imgur.com/bSdWaM7.png)
