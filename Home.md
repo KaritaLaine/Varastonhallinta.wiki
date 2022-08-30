@@ -159,9 +159,10 @@ Pohdimme vielä, että ovatko suunnitelmassa olevat linkki-napit turhia. Periaat
 
 ![Vertailukuva](https://i.imgur.com/4t5n5Am.png)
 
-Lopulta päädyimme napilliseen, jotta käyttäjä varmasti ymmärtäisi objektien olevan klikattavia. Lisäsin myös kuviin polun niitä vastaaville sivuille.
 
 #### Lopputulos 
+
+Päädyimme napilliseen ratkaisuun, jotta käyttäjä varmasti ymmärtäisi objektien olevan klikattavia. Lisäsin myös kuviin polun niitä vastaaville sivuille.
 
 ![Lopputulos](https://i.imgur.com/9WnD2XW.gif)
 
