@@ -39,6 +39,8 @@ class TuoteAdmin(admin.ModelAdmin):
 ```
 
 
+***
+
 
 # Karitan muistiinpanot
 
@@ -74,7 +76,7 @@ Sitten siirrytään lainaus.html-tiedostoon. Käyttämällä `extends-komentoa` 
 
 
 
-## Lainaussivu 
+## Lainaus- palautus- ja hallintasivut
 
 ### Taulukon luominen
 ![Taulukon luominen](https://i.imgur.com/rau3fQU.png)
@@ -142,7 +144,14 @@ Sitten siirrytään CSS-tiedostoon, jossa määritellään diville korkeus ja an
 
 ![Hakuominaisuus](https://i.imgur.com/6Gf1bfu.gif)
 
-Hakuominaisuuden dokumentointi on hoidettu [erillisellä wiki-sivulla](https://github.com/KaritaLaine/Varastonhallinta/wiki/Karitan-muistiinpanot:-hakuominaisuus). 
+Hakuominaisuuden dokumentointi on kirjoitettu [erilliselle wiki-sivulle](https://github.com/KaritaLaine/Varastonhallinta/wiki/Karitan-muistiinpanot:-hakuominaisuus). 
+
+
+
+### Pagination
+![Pagination](https://i.imgur.com/nXRqfUz.gif)
+
+Paginoinnin dokumentointi on myös kirjoitettu [erilliselle wiki-sivulle](https://github.com/KaritaLaine/Varastonhallinta/wiki/Karitan-muistiinpanot:-Paginointi).
 
 
 
