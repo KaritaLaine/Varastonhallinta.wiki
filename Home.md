@@ -159,7 +159,7 @@ Paginoinnin dokumentointi on myös kirjoitettu [erilliselle wiki-sivulle](https:
 
 ### Suunnitelma
 
-Ideana oli luoda mahdollisimman yksinkertainen ja käyttäjäystävällinen etusivu. Tein suunnitelman paintissa, mikä ei ole paras tapa, mutta riitti idean välittämiseen ryhmäläisille.
+Ideana oli luoda mahdollisimman yksinkertainen ja käyttäjäystävällinen etusivu. Tein suunnitelman paintissa, mikä ei ole paras tapa, mutta riitti idean välittämiseen ryhmäläisille. Käytetyt ikonit ovat flaticonista, eivätkä sovellu kaupalliseen käyttöön.
 
 ![Etusivun suunnitelma](https://i.imgur.com/kWLtPvL.png)
 
