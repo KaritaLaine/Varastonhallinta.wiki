@@ -166,11 +166,13 @@ Päädyimme napilliseen ratkaisuun, jotta käyttäjä varmasti ymmärtäisi obje
 ![Lopputulos](https://i.imgur.com/9WnD2XW.gif)
 
 
-# Muuta css-taiteilua
+## Muuta css-taiteilua
 Tässä myös pari lisäesimerkkiä ulkonäön suunnittelusta. Tästä tuli myös ideana, että projektiin voisi tulevaisuudessa kehittää light/dark moden. Lisäsin näihin tyhjempiin näkymiin tumman taustan, koska halusin säästää omia ja käyttäjän silmiä. Muut sivut ovat kuitenkin nyt aika vaaleita tähän verrattuna.
 
+### Suorita lainaus -näkymä
 ![Suorita lainaus-näkymä](https://i.imgur.com/lOTY5xt.png)
 
+### Poiston vahvistamisnäkymä
 ![Poiston vahvistamisnäkymä](https://i.imgur.com/YGTgFmK.png)
 
 
