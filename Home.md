@@ -146,9 +146,9 @@ Hakuominaisuuden dokumentointi on hoidettu [erillisellä wiki-sivulla](https://g
 
 
 
-### Etusivu 
+## Etusivu 
 
-#### Suunnitelma
+### Suunnitelma
 
 Ideana oli luoda mahdollisimman yksinkertainen ja käyttäjäystävällinen etusivu. Tein suunnitelman paintissa, mikä ei ole paras tapa, mutta riitti idean välittämiseen ryhmäläisille.
 
@@ -159,7 +159,7 @@ Ryhmän kesken pohdimme, että ovatko suunnitelmassa olevat linkki-napit turhia.
 ![Vertailukuva](https://i.imgur.com/4t5n5Am.png)
 
 
-#### Lopputulos 
+### Lopputulos 
 
 Päädyimme napilliseen ratkaisuun, jotta käyttäjä varmasti ymmärtäisi objektien olevan klikattavia. Lisäsin myös kuviin polun niitä vastaaville sivuille.
 
