@@ -175,6 +175,5 @@ Tässä myös pari lisäesimerkkiä ulkonäön suunnittelusta. Tästä tuli myö
 ### Poiston vahvistamisnäkymä
 ![Poiston vahvistamisnäkymä](https://i.imgur.com/YGTgFmK.png)
 
-
-## Lisää..
-[Lisää muistiinpanoja](https://github.com/KaritaLaine/Varastonhallinta/wiki/Karitan-muistiinpanot:-Lis%C3%A4%C3%A4..) asioista, jotka ovat auttaneet minua.
+### Lisää.. 
+[Lisää muistiinpanoja](https://github.com/KaritaLaine/Varastonhallinta/wiki/Karitan-muistiinpanot:-Lis%C3%A4%C3%A4..) css asioista, jotka ovat auttaneet minua.
