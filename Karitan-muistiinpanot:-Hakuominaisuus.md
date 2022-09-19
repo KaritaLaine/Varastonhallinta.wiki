@@ -6,7 +6,7 @@
 Aloitetaan käymällä läpi hakuominaisuuteen tarvittavat näkymät ja osoitteet. Hakuominaisuus toimii `ajax`:illa, jonka avulla voidaan lähettää verkkopyyntöjä selaimen ja palvelimen välillä. Se mahdollistaa nettisivun päivitymisen ilman, että koko sivua ladataan uudelleen.  
 
 ```python
-# Tarvittavat json-modulit
+# Tarvittavat json-modulit.
 import json
 from django.http import JsonResponse
 from .models import Tuote
@@ -58,19 +58,19 @@ urlpatterns = [
 
 Lisätään lainaus.html-tiedostoon hakukenttä, jonka `id`:ksi asetetaan "hakusyote". Sen avulla sitä voidaan käsitellä helposti JavaScriptin puolella.
 
+![hakukenttä](https://i.imgur.com/0BCnJmH.png)
+
 ```HTML
 <form id="haku-form">
      <input type="text" id="hakusyote" placeholder="Hae"/>
 </form>
 ```
 
-![hakukenttä](https://i.imgur.com/0BCnJmH.png)
-
 Luodaan lainaussivulle toinen samallainen lainaustaulu. Asetetaan molempien ympärille divit, joilla on eriniminen class.
 
 ![Toinen taulu](https://i.imgur.com/x0874Dl.png)
 
-Alla esimerkki toisesta taulusta, eli `tulos-taulusta`, joka tulee näkyville, kun löytyy hakutuloksia. Lisätään taulukon bodyyn vielä `table-body`-class, joka täytetään JavaScript-tiedostossa.
+Alla esimerkki toisesta taulusta, eli `tulos-taulusta`, joka tulee näkyville, kun löytyy hakutuloksia. Lisätään taulukon bodyyn vielä `table-body`-class, joka täytetään hakutuloksilla JavaScript-tiedostossa.
 
 ```html
 <div class="tulos-taulu piilossa">
@@ -80,7 +80,7 @@ Alla esimerkki toisesta taulusta, eli `tulos-taulusta`, joka tulee näkyville, k
         </thead>
         <tbody class="tulokset>
              <!-- Tänne tulostuu hakukentta.js-tiedostosta 
-                  haun tulokset -->
+                  haun tulokset. -->
         </tbody>
     </table>
 </div>
