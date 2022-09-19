@@ -3,77 +3,86 @@
 
 
 ## Views ja urls
-Aloitetaan lisäämällä tarvittavat json-importit ja luomalla uusi näkymä, `tuotehaku`.
-
-`Haku_str`-muuttujaan tallennetaan python dictionaryksi muutettu hakuteksti. `Tuotteet`-muuttujaan tallennetaan hakuteksti, joka sisältää Tuote-taulussa olevaa sisältöä. Sitten tiedot tallenetaan data-muuttujaan, joka `palautetaan JSON-muodossa`.
+Aloitetaan käymällä läpi hakuominaisuuteen tarvittavat näkymät ja osoitteet. Hakuominaisuus toimii `ajax`:illa, jonka avulla voidaan lähettää verkkopyyntöjä selaimen ja palvelimen välillä. Se mahdollistaa nettisivun päivitymisen ilman, että koko sivua ladataan uudelleen.  
 
 ```python
-# views.py
-
+# Tarvittavat json-modulit
 import json
 from django.http import JsonResponse
 from .models import Tuote
 
-def tuotehaku(request):
-    if request.method=='POST':
-        haku_str = json.loads(request.body).get('hakuteksti')
-        tuotteet = Tuote.objects.filter(nimike__icontains=haku_str)
-    data = tuotteet.values()
-    return JsonResponse(list(data), safe=False)
+# Käytetään XMLHttp-apia ajax-pyyntöjen luomiseen.
+def is_ajax(request):
+    return request.META.get('HTTP_X_REQUESTED_WITH') == 'XMLHttpRequest'
+
+# Luodaan näkymä hakutulokset.
+def hakutulokset(request):
+    if is_ajax(request=request):
+        # Haku-muuttujaan tallennetaan käyttäjän antama tuote-hakuteksti.
+        haku = request.POST.get('tuote')
+        # Tuotteet-muuttujaan tallennetaan hakutulokset, eli haut jotka vastaavat Tuote-taulussa olevaa nimikettä.
+        tuotteet = Tuote.objects.filter(nimike__icontains=haku)
+        
+        # Tallennetaan jokaisesta hakutuloksesta pk, nimike, tuotekuva ja kappalemäärä item-sanakirjaan.
+        if len(tuotteet) > 0 and len(haku) > 0:
+            data = []
+            for pos in tuotteet:
+                item = {
+                    'pk': pos.pk,
+                    'nimike': pos.nimike,
+                    'tuotekuva': str(pos.tuotekuva.url),
+                    'kappalemaara': pos.kappalemaara,
+                }
+                # Lisätään itemit data-listaan ja sen jälkeen response-muuttujaan.
+                data.append(item)
+            response = data
+        
+        # Jos hakutuloksia ei ole, tallennetaan response-muuttujaan "Ei hakutulosta.."-teksti.
+        else:
+            response = '</br> <b>Ei hakutulosta..</b>'
+        
+        # Response-muuttuja palautetaan.
+        return JsonResponse({'data': response})
+    return JsonResponse({})
 ```
 
-Linkataan näkymä urls.py-tiedostoon. `Csrf_exempt` vastaanottaa tietoja lainaussivulta POST-pyynnön kautta.
+Ja linkataan näkymä urls.py-tiedostoon. 
 
 ```python
-# urls.py
-from django.views.decorators.csrf import csrf_exempt
-
 urlpatterns = [
-    path('tuotehaku/', csrf_exempt(views.tuotehaku), name="tuotehaku"),
+    path('haku/', views.haku_tulokset, name='haku'),
 ]
 ```
 
 ## HTML
 
-Lisätään lainaus.html-tiedostoon tekstikenttä, jonka `id`:ksi asetetaan "hakukentta". Sen avulla sitä voidaan käsitellä JavaScriptin puolella.
+Lisätään lainaus.html-tiedostoon hakukenttä, jonka `id`:ksi asetetaan "hakusyote". Sen avulla sitä voidaan käsitellä helposti JavaScriptin puolella.
 
-```html
-<body>
-    <input type="text" id="hakukentta" placeholder="Hae"/>
-</body>
+```HTML
+<form id="haku-form">
+     <input type="text" id="hakusyote" placeholder="Hae"/>
+</form>
 ```
 
-![tekstikenttä](https://i.imgur.com/0BCnJmH.png)
+![hakukenttä](https://i.imgur.com/0BCnJmH.png)
 
 Luodaan lainaussivulle toinen samallainen lainaustaulu. Asetetaan molempien ympärille divit, joilla on eriniminen class.
 
 ![Toinen taulu](https://i.imgur.com/x0874Dl.png)
 
-Alla esimerkki toisesta taulusta, eli `tulos-taulusta`, joka tulee näkyville, kun löytyy hakua vastaavia tuloksia. Lisätään taulukon bodyyn vielä `table-body`-class, joka täytetään JavaScript-tiedostossa.
+Alla esimerkki toisesta taulusta, eli `tulos-taulusta`, joka tulee näkyville, kun löytyy hakutuloksia. Lisätään taulukon bodyyn vielä `table-body`-class, joka täytetään JavaScript-tiedostossa.
 
 ```html
 <div class="tulos-taulu">
     <table>
         <thead>
-             <tr>
-                <th>Nimike</th>
-             </tr>
-         </thead>
-         <tbody>
-             <tr class="table-body">
-                <!-- Tänne tulostuu hakukentta.js-tiedostosta 
-                            Tuote-taulun objekteja -->
-             </tr>
-         </tbody>
+            <tr> <th>Nimike</th> </tr>
+        </thead>
+        <tbody class="table-body">
+             <!-- Tänne tulostuu hakukentta.js-tiedostosta 
+                  Tuote-taulun itemejä -->
+        </tbody>
     </table>
-</div>
-```
-
-Lisätään vielä `ei-tulosta`-div, joka näytetään, jos hakua vastaavaa tulosta ei löydy.
-
-```html
-<div class="ei-tulosta">
-    <p> Ei hakutulosta </p>
 </div>
 ```
 
