@@ -149,7 +149,6 @@ const lahetaHakuData = (tuote) => {
                                 <td> <img src="${tuote.tuotekuva}" class="tuotekuva" alt="Tuotekuva"> </td>
                                 <td> ${tuote.nimike} </td>
                                 <td> ${tuote.kappalemaara} </td>
-                                <td> <button type="button" class="palautus-nappi"><a href="${url}suorita-lainaus/${tuote.pk}"> Lainaa </a></button> </td>
                             </tr>
                         `
                     })
