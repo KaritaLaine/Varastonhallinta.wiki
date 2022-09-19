@@ -50,7 +50,7 @@ Ja linkataan näkymä urls.py-tiedostoon.
 
 ```python
 urlpatterns = [
-    path('haku/', views.haku_tulokset, name='haku'),
+    path('haku/', views.hakutulokset, name='haku'),
 ]
 ```
 
@@ -73,14 +73,14 @@ Luodaan lainaussivulle toinen samallainen lainaustaulu. Asetetaan molempien ymp�
 Alla esimerkki toisesta taulusta, eli `tulos-taulusta`, joka tulee näkyville, kun löytyy hakutuloksia. Lisätään taulukon bodyyn vielä `table-body`-class, joka täytetään JavaScript-tiedostossa.
 
 ```html
-<div class="tulos-taulu">
+<div class="tulos-taulu piilossa">
     <table>
         <thead>
             <tr> <th>Nimike</th> </tr>
         </thead>
-        <tbody class="table-body">
+        <tbody class="tulokset>
              <!-- Tänne tulostuu hakukentta.js-tiedostosta 
-                  Tuote-taulun itemejä -->
+                  haun tulokset -->
         </tbody>
     </table>
 </div>
@@ -96,63 +96,81 @@ Lopuksi ladataan staattiset tiedostot ja linkataan `hakukentta.js`-tiedosto scri
 ```
 
 ## JavaScript
-Jotta lainaussivu toimisi oikein, aloitetaan piiloittamalla tulostaulukko. Tulostaulukko-muuttujaan tallennetaan `document.querySelector`:n avulla lainaus.html-tiedostossa sijaitsevan tulostaulukon sisältö. Sen jälkeen se poistetaan näkyviltä `.style.display = "none"` avulla.
+Aloitetaan piiloittamalla tulostaulu, jotta lainaussivulla ei näy kahta taulua samanaikaisesti.
 
 ```JavaScript
-const tulosTaulukko = document.querySelector('.taulukko-tulos');
-taulukkoTulos.style.display = "none";
+// Tallenetaan html-tiedoston taulukko-tulos classin sisältö tulosTaulu muuttujaan.
+const tulosTaulu = document.querySelector('.taulukko-tulos');
+
+// Piilotetaan tulostaulu
+tulosTaulukko.style.display = "none";
 ```
 
-Sitten luodaan tapahtumakuuntelija, eli `addEvent.Listener`, jota kutsutaan joka kerta, kun hakukenttään kirjoitetaan jotain. Sen seurauksena suoritetaan event-funktio (e).
+Tulostaulu tuodaan näkyviin ja toinen piilotetaan, kun käyttäjä syöttää tekstiä hakukenttään.
 
 ```JavaScript
-hakukentta.addEventListener('keyup', (e) => {
-    const hakuarvo = e.target.value;
-```
-
-
-Trimmataan kenttään annetusta hakuarvosta tyhjät osat eli välilyönnit `.trim()`-komennon avulla ja tarkistetaan onko sen pituus isompi kuin 0.
-Jos on, tehdään api-pyyntö `fetch()`-menetelmän avulla, joka pyytää tiedot palvelimelle ja lataa ne verkkosivulle. `Json.stringify()`-menetelmä muuntaa JavaScript-arvot JSON-merkkijonoksi.
-
-```JavaScript
-    if(hakuarvo.trim().length > 0) {
-        fetch("/tuotehaku/", {
-            body: JSON.stringify({ hakuteksti: hakuarvo }),
-            method: 'POST',
-        })
-```
-
-Yhdistetään jsoniin ja palautetaan `data` (hakuteksti, hakuarvo). Jos hakua vastaavaa dataa on, palautetaan tulostalukko block-elementin avulla ja alkuperäinen lainaustaulukko piilotetaan.
-
-```JavaScript
-            .then((res) => res.json())
-            .then((data) => {
-                taulukkoTulos.style.display = "block";
-                lainausTaulukko.style.display = "none";
-```
-
-Jos hakua vastaavaa dataa ei ole, palautetaan sivulle `eiTulosta` block. Muutoin piilotetaan eiTulosta block ja lisätään jokaisen hakua vastaavan tuotteen tiedot tbody-classiin.
-
-```JavaScript
-                if (data.length === 0) {
-                    eiTulosta.style.display = "block";
-                } else {
-                    eiTulosta.style.display = "none";
-                    data.forEach((tuote) => {
-                        tbody.innerHTML += `
-                        <tr>
-                            <td>${tuote.nimike}</td>
-                        </tr>`;
-                    });
-                }
-```
-
-Kun hakuarvo on pienempi kuin 0, palataan normaaliin näkymään (piiloitetaan tulostaulukko).
-
-```JavaScript
-} else {
-        taulukkoTulos.style.display = "none";
-        lainausTaulukko.style.display = "block";
+// Luodaan tapahtumakuuntelija, eli `addEvent.Listener`, jota kutsutaan joka kerta,
+//     kun hakukenttään kirjoitetaan jotain. Sen seurauksena suoritetaan event-funktio (e).
+hakusyote.addEventListener('keyup', e=>{
+    // Tulokset ja tulostaulu tuodaan näkyviin ja alkuperäinen lainaustaulu piilotetaan.
+    if (tulokset.classList.contains('piilossa')){
+        tulokset.classList.remove('piilossa')
+        tulosTaulu.style.display = "none";
+        lainausTaulu.style.display = "none";
     }
-});
+    // Siirretään event data lahetaHakuData-funktioon.
+    lahetaHakuData(e.target.value);
+})
+```
+
+Jonka jälkeen työstetään ajax-ominaisuutta ja täytetään tulokset.
+
+```JavaScript
+const lahetaHakuData = (tuote) => {
+    // Avataan Ajax-metodi ja määritellään tarvittavat tiedot, 
+    //     kuten aikaisemmin määritetty osoite.
+    $.ajax({
+        type: 'POST',
+        url: '/haku/',
+        data: {
+            'tuote': tuote,
+        },
+
+        // Success-funktioon tallenetaan näkymistä palautettu response-muuttuja.
+        success: (response)=> {
+            const data = response.data 
+            
+            // Jos tuloksia on, lisätään ne tulostauluun `innerHTML`:n avulla.
+            if (Array.isArray(data)) {
+                tulosTaulu.innerHTML = ""
+                    data.forEach(tuote=> {
+                        tulokset.innerHTML += `
+                            <tr>
+                                <td> <img src="${tuote.tuotekuva}" class="tuotekuva" alt="Tuotekuva"> </td>
+                                <td> ${tuote.nimike} </td>
+                                <td> ${tuote.kappalemaara} </td>
+                                <td> <button type="button" class="palautus-nappi"><a href="${url}suorita-lainaus/${tuote.pk}"> Lainaa </a></button> </td>
+                            </tr>
+                        `
+                    })
+            // Jos hakukentässä on tekstiä ja tuloksia ei löydy, tulostetaan
+            //  näkymissä määritelty "Ei hakutulosta.." teksti.
+            } else {
+                if (hakusyote.value.length > 0) {
+                    tulosTaulukko.innerHTML = `<b>${data}</b>`
+                // Jos käyttäjä on poistanut tekstin hakukentästä, tulostaulu ja tulokset piilotetaan,
+                //  ja alkuperäinen lainaustaulu laitetaan näkyviin.
+                } else {
+                    tulosTaulu.classList.add('piilossa')
+                    tulokset.style.display = "none";
+                    lainausTaulukko.style.display = "block";
+                }
+            }
+        },
+        // Jos tapahtuu virhe, errorfunktio tulostaa konsoliin virhekoodin
+        error: (error) => {
+            console.log(error)
+        },
+    })
+}
 ```
