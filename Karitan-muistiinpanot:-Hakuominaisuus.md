@@ -153,12 +153,12 @@ const lahetaHakuData = (tuote) => {
                         `
                     })
             // Jos hakukentässä on tekstiä ja tuloksia ei löydy, tulostetaan
-            //  näkymissä määritelty "Ei hakutulosta.." teksti.
+            //     näkymissä määritelty "Ei hakutulosta.." teksti.
             } else {
                 if (hakusyote.value.length > 0) {
                     tulokset.innerHTML = `<b>${data}</b>`
                 // Jos käyttäjä on poistanut tekstin hakukentästä, tulostaulu ja tulokset piilotetaan,
-                //  ja alkuperäinen lainaustaulu laitetaan näkyviin.
+                //     ja alkuperäinen lainaustaulu laitetaan näkyviin.
                 } else {
                     tulosTaulu.classList.add('piilossa')
                     tulokset.style.display = "none";
