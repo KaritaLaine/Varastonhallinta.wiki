@@ -32,7 +32,6 @@ def lainattavat(request):
 ```
 
 ## HTML
-Asetin paginoinnin HTML:ään seuraavasti.
 
 ```html
         <nav>   
