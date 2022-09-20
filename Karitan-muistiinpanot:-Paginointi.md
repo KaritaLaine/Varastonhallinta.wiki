@@ -27,11 +27,12 @@ def lainattavat(request):
         'sivut': int(sivut),
     }
 
-    # Palautetaan context ja html-näkymä.
+    # Palautetaan context ja HTML-näkymä.
     return render(request, 'lainattavat.html', context)
 ```
 
 ## HTML
+Sitten lisätään paginointi HTML-näkymään.
 
 ```html
         <nav>   
